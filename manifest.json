@@ -1,0 +1,110 @@
+{
+  "manifest_version": "0.3",
+  "name": "indesign-local",
+  "display_name": "InDesign (Local)",
+  "version": "0.1.2",
+  "description": "Lets Claude inspect, edit, preflight, preview and export documents in the Adobe InDesign installed on this computer.",
+  "long_description": "Drives the locally installed Adobe InDesign through its scripting interface (Apple Events on macOS, COM on Windows). Includes tools to inspect a document's styles and masters, create documents from templates, preflight for overset text and font/link problems, render page previews Claude can see, export PDFs, and run custom ExtendScript for any other edit. InDesign must be installed on the same machine.",
+  "author": {
+    "name": "Vedant Kaduskar, Artha Systems Limited"
+  },
+  "license": "MIT",
+  "keywords": [
+    "indesign",
+    "adobe",
+    "layout",
+    "publishing",
+    "extendscript"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "IDMCP_PROGID": "${user_config.progid}",
+        "IDMCP_TIMEOUT": "${user_config.timeout}",
+        "IDMCP_ALLOW_SCRIPTS": "${user_config.allow_scripts}",
+        "IDMCP_DEBUG": "${user_config.debug}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "indesign_ping",
+      "description": "Check that InDesign is reachable"
+    },
+    {
+      "name": "indesign_diagnose",
+      "description": "Read-only report on the InDesign setup for troubleshooting"
+    },
+    {
+      "name": "indesign_inspect_document",
+      "description": "Describe pages, masters, styles, swatches and layers"
+    },
+    {
+      "name": "indesign_preflight",
+      "description": "Find overset text and font/link problems"
+    },
+    {
+      "name": "indesign_preview",
+      "description": "Render pages as images for visual review"
+    },
+    {
+      "name": "indesign_export_pdf",
+      "description": "Export a PDF with a named preset"
+    },
+    {
+      "name": "indesign_save_as",
+      "description": "Save a copy or start a new document from a template"
+    },
+    {
+      "name": "indesign_run_script",
+      "description": "Run custom ExtendScript inside InDesign"
+    }
+  ],
+  "user_config": {
+    "progid": {
+      "type": "string",
+      "title": "InDesign COM ProgID (Windows only)",
+      "description": "Leave as is unless several InDesign versions are installed; then use e.g. InDesign.Application.2025.",
+      "required": false,
+      "default": "InDesign.Application"
+    },
+    "timeout": {
+      "type": "number",
+      "title": "Timeout per InDesign call (seconds)",
+      "description": "Raise for very large documents.",
+      "required": false,
+      "default": 600,
+      "min": 30,
+      "max": 3600
+    },
+    "allow_scripts": {
+      "type": "boolean",
+      "title": "Allow custom scripts",
+      "description": "Lets Claude run its own ExtendScript in InDesign. Needed for editing layouts; turn off for read-only/export use.",
+      "required": false,
+      "default": true
+    },
+    "debug": {
+      "type": "boolean",
+      "title": "Debug mode",
+      "description": "Keep generated scripts and results in the temp folder and log their paths, for troubleshooting.",
+      "required": false,
+      "default": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

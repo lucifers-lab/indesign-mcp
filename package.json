@@ -1,0 +1,21 @@
+{
+  "name": "indesign-mcp",
+  "version": "0.1.2",
+  "description": "Local MCP server that drives Adobe InDesign",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "pack": "mcpb validate manifest.json && mcpb pack . dist/indesign-local.mcpb"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.6.5"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2"
+  }
+}
